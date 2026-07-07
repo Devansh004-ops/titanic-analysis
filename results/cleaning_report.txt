@@ -1,0 +1,32 @@
+=======================================================
+STEP 1: RAW DATA INSPECTION
+=======================================================
+Shape: 891 rows x 12 columns
+
+Missing values per column:
+  Age: 177 missing (19.9%)
+  Cabin: 687 missing (77.1%)
+  Embarked: 2 missing (0.2%)
+
+Exact duplicate rows: 0
+
+Outlier scan (IQR method) on numeric columns:
+  Age: 11 outliers outside [-6.7, 64.8]
+  Fare: 116 outliers outside [-26.7, 65.6]
+  SibSp: 46 outliers outside [-1.5, 2.5]
+  Parch: 213 outliers outside [0.0, 0.0]
+
+=======================================================
+STEP 2: CLEANING
+=======================================================
+Removed 0 duplicate rows
+Filled 0 remaining Age nulls with median (28.0)
+Filled missing Embarked with mode ('S')
+Converted 'Cabin' (77% missing) into binary 'HasCabin' flag instead of imputing
+Capped 9 extreme Fare values at the 99th percentile (249.01)
+Capped 5 extreme Age values at the 99.5th percentile (70.3)
+
+Final cleaned shape: 891 rows x 12 columns
+Remaining nulls: 0
+
+Cleaned dataset saved to: /home/claude/titanic-data-cleaning-visualization/data/titanic_cleaned.csv
